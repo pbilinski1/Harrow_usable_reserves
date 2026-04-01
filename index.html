@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harrow Council - Reserves Forecaster 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1F4E78 0%, #2a5fa0 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 1200px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .section {
+            background: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        
+        .section h2 {
+            color: #1F4E78;
+            font-size: 18px;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .input-group {
+            margin-bottom: 18px;
+            background: white;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+        
+        .input-label {
+            font-weight: bold;
+            color: #1F4E78;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+        
+        .input-desc {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+        
+        .baseline-box {
+            background: #e3f2fd;
+            padding: 8px;
+            border-left: 3px solid #2196f3;
+            border-radius: 4px;
+            font-size: 10px;
+            color: #1565c0;
+            margin-bottom: 10px;
+        }
+        
+        .input-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .input-row label {
+            min-width: 70px;
+            font-size: 11px;
+            color: #333;
+        }
+        
+        .input-row input[type="number"] {
+            width: 70px;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+        
+        .input-row .value-display {
+            min-width: 80px;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 11px;
+        }
+        
+        .results-section {
+            grid-column: 1 / -1;
+        }
+        
+        .result-box {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .result-box h3 {
+            color: #1F4E78;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .result-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        
+        .result-description {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+        
+        .comparison-table th {
+            background: #1F4E78;
+            color: white;
+            padding: 8px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .comparison-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .positive {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .negative {
+            color: #f44336;
+            font-weight: bold;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+            grid-column: 1 / -1;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 10px 20px;
+            font-size: 13px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-calculate {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-reset {
+            background: #e0e0e0;
+            color: #333;
+        }
+        
+        .btn-reset:hover {
+            background: #d0d0d0;
+        }
+        
+        .footer {
+            background: #f5f5f5;
+            padding: 15px;
+            text-align: center;
+            font-size: 11px;
+            color: #666;
+            grid-column: 1 / -1;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            color: #1565c0;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏦 Harrow Council Reserves Forecaster 2026</h1>
+            <p>Predicting Total Usable Reserves with Seven Key Drivers</p>
+        </div>
+        
+        <div class="content">
+            <!-- LEFT COLUMN: INPUTS -->
+            <div>
+                <div class="section">
+                    <h2>📊 SEVEN RESERVES DRIVERS</h2>
+                    
+                    <div class="info-box">
+                        <strong>How reserves change annually:</strong> Seven key drivers move reserves up or down each year
+                    </div>
+                    
+                    <!-- Driver 1: In-year Surplus/Deficit -->
+                    <div class="input-group">
+                        <div class="input-label">1️⃣ IN-YEAR SURPLUS/(DEFICIT)</div>
+                        <div class="input-desc">Council revenue budget overspend or underspend</div>
+                        <div class="baseline-box">2024-25 actual: +£21.4m surplus</div>
+                        <div class="input-row">
+                            <label>Surplus £m: </label>
+                            <input type="number" id="surplusInput" min="-20" max="30" step="0.1" value="10">
+                            <div class="value-display" id="surplusDisplay">+£10.0m</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Driver 2: Transfers into/out Earmarked Reserves -->
+                    <div class="input-group">
+                        <div class="input-label">2️⃣ TRANSFERS INTO/OUT OF EARMARKED</div>
+                        <div class="input-desc">Moving money between general and earmarked reserves (net)</div>
+                        <div class="baseline-box">2024-25 actual: -£1.2m (net out)</div>
+                        <div class="input-row">
+                            <label>Net transfer £m: </label>
+                            <input type="number" id="transferInput" min="-10" max="10" step="0.1" value="0">
+                            <div class="value-display" id="transferDisplay">£0.0m</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Driver 3: Asset Sales Receipts -->
+                    <div class="input-group">
+                        <div class="input-label">3️⃣ ASSET SALES RECEIPTS</div>
+                        <div class="input-desc">Proceeds from selling land and buildings (e.g. Grange Farm)</div>
+                        <div class="baseline-box">2024-25 actual: £15.2m (Grange Farm sale)</div>
+                        <div class="input-row">
+                            <label>Asset sales £m: </label>
+                            <input type="number" id="assetInput" min="0" max="30" step="0.1" value="10">
+                            <div class="value-display" id="assetDisplay">£10.0m</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Driver 4: Capital Grant Receipts -->
+                    <div class="input-group">
+                        <div class="input-label">4️⃣ CAPITAL GRANT RECEIPTS</div>
+                        <div class="input-desc">Government grants and developer contributions for capital projects</div>
+                        <div class="baseline-box">2024-25 actual: £9.3m received</div>
+                        <div class="input-row">
+                            <label>Grants £m: </label>
+                            <input type="number" id="grantInput" min="0" max="20" step="0.1" value="9">
+                            <div class="value-display" id="grantDisplay">£9.0m</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Driver 5: HRA Surplus/Deficit -->
+                    <div class="input-group">
+                        <div class="input-label">5️⃣ HRA SURPLUS/(DEFICIT)</div>
+                        <div class="input-desc">Housing Revenue Account year-end result (after transfers)</div>
+                        <div class="baseline-box">2024-25 actual: -£4.9m deficit</div>
+                        <div class="input-row">
+                            <label>HRA £m: </label>
+                            <input type="number" id="hraInput" min="-15" max="10" step="0.1" value="-5">
+                            <div class="value-display" id="hraDisplay">-£5.0m</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Driver 6: Capital Programme Timing -->
+                    <div class="input-group">
+                        <div class="input-label">6️⃣ CAPITAL PROGRAMME TIMING</div>
+                        <div class="input-desc">Under/overspending capital grants and receipts vs budget</div>
+                        <div class="baseline-box">2024-25 actual: -£3.8m (spent less than received)</div>
+                        <div class="input-row">
+                            <label>Timing variance £m: </label>
+                            <input type="number" id="capInput" min="-10" max="10" step="0.1" value="2">
+                            <div class="value-display" id="capDisplay">£2.0m</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Driver 7: Use of Reserves to Fund Spend -->
+                    <div class="input-group">
+                        <div class="input-label">7️⃣ USE OF RESERVES TO FUND SPEND</div>
+                        <div class="input-desc">Deliberately drawing down reserves to support budget (negative = using reserves)</div>
+                        <div class="baseline-box">2024-25 actual: £0m (no intentional usage)</div>
+                        <div class="input-row">
+                            <label>Reserve use £m: </label>
+                            <input type="number" id="useInput" min="-15" max="5" step="0.1" value="0">
+                            <div class="value-display" id="useDisplay">£0.0m</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- RIGHT COLUMN: RESULTS -->
+            <div>
+                <div class="section results-section">
+                    <h2>📈 RESERVES FORECAST</h2>
+                    
+                    <div class="result-box">
+                        <h3>Total Usable Reserves 2025</h3>
+                        <div class="result-value" id="forecast2025">£193.3m</div>
+                        <div class="result-description">
+                            Baseline from 2024-25 accounts (end of financial year 2024-25)
+                        </div>
+                    </div>
+                    
+                    <div class="result-box">
+                        <h3>Total Usable Reserves 2026</h3>
+                        <div class="result-value" id="totalForecast">£233.3m</div>
+                        <div class="result-description">
+                            <div><strong>Plus Annual Movement:</strong> <span id="movementDisplay">+£40.0m</span></div>
+                            <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #ccc;">
+                                <span id="healthStatus" style="color: #4caf50;"><strong>✅ Strong Position</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="color: #1F4E78; margin-top: 15px; margin-bottom: 10px;">Impact of Each Driver</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Driver</th>
+                                <th>Input (£m)</th>
+                                <th>Impact</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1. In-year Surplus/(Deficit)</td>
+                                <td id="surplusVal">10.0</td>
+                                <td id="surplusImpact" class="positive">+10.0</td>
+                            </tr>
+                            <tr>
+                                <td>2. Transfers In/Out Earmarked</td>
+                                <td id="transferVal">0.0</td>
+                                <td id="transferImpact" class="positive">0.0</td>
+                            </tr>
+                            <tr>
+                                <td>3. Asset Sales Receipts</td>
+                                <td id="assetVal">10.0</td>
+                                <td id="assetImpact" class="positive">+10.0</td>
+                            </tr>
+                            <tr>
+                                <td>4. Capital Grant Receipts</td>
+                                <td id="grantVal">9.0</td>
+                                <td id="grantImpact" class="positive">+9.0</td>
+                            </tr>
+                            <tr>
+                                <td>5. HRA Surplus/(Deficit)</td>
+                                <td id="hraVal">-5.0</td>
+                                <td id="hraImpact" class="negative">-5.0</td>
+                            </tr>
+                            <tr>
+                                <td>6. Capital Programme Timing</td>
+                                <td id="capVal">2.0</td>
+                                <td id="capImpact" class="positive">+2.0</td>
+                            </tr>
+                            <tr>
+                                <td>7. Use of Reserves to Fund</td>
+                                <td id="useVal">0.0</td>
+                                <td id="useImpact" class="positive">0.0</td>
+                            </tr>
+                            <tr style="background: #1F4E78; color: white; font-weight: bold;">
+                                <td colspan="2">NET ANNUAL MOVEMENT</td>
+                                <td id="netMovement">+£40.0m</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div style="margin-top: 15px; padding: 12px; background: #f0f0f0; border-radius: 4px; border-left: 4px solid #667eea;">
+                        <div style="font-size: 11px; line-height: 1.7; color: #333;">
+                            <strong>Reserve Position Summary:</strong><br>
+                            📊 <strong>Baseline 2024-25:</strong> £193.3m<br>
+                            ➕ <strong>Annual Movement:</strong> <span id="summaryMovement">+£40.0m</span><br>
+                            ➡️ <strong>Forecast 2026:</strong> <span id="summaryForecast" style="font-size: 12px; font-weight: bold; color: #667eea;">£233.3m</span><br>
+                            <br>
+                            <span id="summaryAssessment" style="color: #4caf50;"><strong>✅ Reserves increasing</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-calculate" onclick="calculateAll()">📊 Calculate Forecast</button>
+                <button class="btn-reset" onclick="resetToDefaults()">🔄 Reset to Defaults</button>
+            </div>
+            
+            <div class="footer">
+                <strong>Data Source:</strong> Harrow Council Audited Accounts 2024-25 | <strong>Analysis Date:</strong> March 2026<br>
+                <strong>Note:</strong> Movement in reserves calculated from Movement in Reserves Statement (Note 4.2)<br>
+                <strong>Copyright © Prof Pawel Bilinski</strong>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const BASELINE_2024_25 = 193.262; // Total Usable Reserves (£m)
+        
+        // Link all inputs to calculation
+        ['surplus', 'transfer', 'asset', 'grant', 'hra', 'cap', 'use'].forEach(id => {
+            document.getElementById(id + 'Input').addEventListener('input', calculateAll);
+        });
+        
+        function calculateAll() {
+            // Get all driver inputs
+            const surplus = parseFloat(document.getElementById('surplusInput').value) || 0;
+            const transfer = parseFloat(document.getElementById('transferInput').value) || 0;
+            const asset = parseFloat(document.getElementById('assetInput').value) || 0;
+            const grant = parseFloat(document.getElementById('grantInput').value) || 0;
+            const hra = parseFloat(document.getElementById('hraInput').value) || 0;
+            const cap = parseFloat(document.getElementById('capInput').value) || 0;
+            const use = parseFloat(document.getElementById('useInput').value) || 0;
+            
+            // Calculate net movement
+            const netMovement = surplus + transfer + asset + grant + hra + cap + use;
+            const forecast = BASELINE_2024_25 + netMovement;
+            
+            // Update display values
+            document.getElementById('surplusDisplay').textContent = (surplus >= 0 ? '+' : '') + surplus.toFixed(1) + 'm';
+            document.getElementById('transferDisplay').textContent = (transfer >= 0 ? '+' : '') + transfer.toFixed(1) + 'm';
+            document.getElementById('assetDisplay').textContent = (asset >= 0 ? '+' : '') + asset.toFixed(1) + 'm';
+            document.getElementById('grantDisplay').textContent = (grant >= 0 ? '+' : '') + grant.toFixed(1) + 'm';
+            document.getElementById('hraDisplay').textContent = (hra >= 0 ? '+' : '') + hra.toFixed(1) + 'm';
+            document.getElementById('capDisplay').textContent = (cap >= 0 ? '+' : '') + cap.toFixed(1) + 'm';
+            document.getElementById('useDisplay').textContent = (use >= 0 ? '+' : '') + use.toFixed(1) + 'm';
+            
+            // Update table values
+            document.getElementById('surplusVal').textContent = surplus.toFixed(1);
+            document.getElementById('transferVal').textContent = transfer.toFixed(1);
+            document.getElementById('assetVal').textContent = asset.toFixed(1);
+            document.getElementById('grantVal').textContent = grant.toFixed(1);
+            document.getElementById('hraVal').textContent = hra.toFixed(1);
+            document.getElementById('capVal').textContent = cap.toFixed(1);
+            document.getElementById('useVal').textContent = use.toFixed(1);
+            
+            // Update impacts with color
+            updateImpact('surplus', surplus);
+            updateImpact('transfer', transfer);
+            updateImpact('asset', asset);
+            updateImpact('grant', grant);
+            updateImpact('hra', hra);
+            updateImpact('cap', cap);
+            updateImpact('use', use);
+            
+            // Update totals
+            document.getElementById('movementDisplay').textContent = (netMovement >= 0 ? '+' : '') + netMovement.toFixed(1) + 'm';
+            document.getElementById('totalForecast').textContent = '£' + forecast.toFixed(1) + 'm';
+            document.getElementById('netMovement').textContent = (netMovement >= 0 ? '+' : '') + netMovement.toFixed(1) + 'm';
+            document.getElementById('summaryMovement').textContent = (netMovement >= 0 ? '+' : '') + netMovement.toFixed(1) + 'm';
+            document.getElementById('summaryForecast').textContent = '£' + forecast.toFixed(1) + 'm';
+            
+            // Health assessment
+            const assessment = document.getElementById('healthStatus');
+            const summaryAssessment = document.getElementById('summaryAssessment');
+            
+            if (forecast < 180) {
+                assessment.innerHTML = '⚠️ <strong>LOW RESERVES (Critical)</strong>';
+                assessment.style.color = '#f44336';
+                summaryAssessment.innerHTML = '⚠️ <strong>Reserves declining - Action needed</strong>';
+                summaryAssessment.style.color = '#f44336';
+            } else if (forecast < 190) {
+                assessment.innerHTML = '⚠️ <strong>Below Target (Monitor)</strong>';
+                assessment.style.color = '#ff9800';
+                summaryAssessment.innerHTML = '⚠️ <strong>Reserves stable but watch closely</strong>';
+                summaryAssessment.style.color = '#ff9800';
+            } else if (netMovement > 0) {
+                assessment.innerHTML = '✅ <strong>Strong Position (Growing)</strong>';
+                assessment.style.color = '#4caf50';
+                summaryAssessment.innerHTML = '✅ <strong>Reserves increasing</strong>';
+                summaryAssessment.style.color = '#4caf50';
+            } else {
+                assessment.innerHTML = '✅ <strong>Stable Position</strong>';
+                assessment.style.color = '#2196f3';
+                summaryAssessment.innerHTML = '✅ <strong>Reserves maintaining</strong>';
+                summaryAssessment.style.color = '#2196f3';
+            }
+        }
+        
+        function updateImpact(id, value) {
+            const elem = document.getElementById(id + 'Impact');
+            elem.textContent = (value >= 0 ? '+' : '') + value.toFixed(1);
+            elem.className = value >= 0 ? 'positive' : 'negative';
+        }
+        
+        function resetToDefaults() {
+            document.getElementById('surplusInput').value = 10;
+            document.getElementById('transferInput').value = 0;
+            document.getElementById('assetInput').value = 10;
+            document.getElementById('grantInput').value = 9;
+            document.getElementById('hraInput').value = -5;
+            document.getElementById('capInput').value = 2;
+            document.getElementById('useInput').value = 0;
+            calculateAll();
+        }
+        
+        // Initial calculation on page load
+        window.addEventListener('load', calculateAll);
+    </script>
+</body>
+</html>
